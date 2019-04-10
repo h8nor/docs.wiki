@@ -1,0 +1,4 @@
+## FAQ | ЧаВо
+
+* [[GitHub FAQ|FAQ-GitHub]]
+* [[Wiki FAQ|FAQ-Wiki]]
