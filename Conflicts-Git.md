@@ -8,9 +8,9 @@
   *.js		text	eol=lf
   # или для конкретного файла
   <FILE>.js	text	eol=lf
-  ```  console
-  * Если символы перевода строки (line-ending) будут заменены, то после добавления файлов в индекс в консоли появится предупреждение  
   ```
+  * Если символы перевода строки (line-ending) будут заменены, то после добавления файлов в индекс в консоли появится предупреждение  
+  ```  console
   warning: CRLF will be replaced by LF in <FILE>.
   The file will have its original line endings in your working directory.
   ```
