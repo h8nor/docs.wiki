@@ -5,4 +5,4 @@
 * text=auto
 
 # Set default behavior to automatically normalize line endings
-_Sidebar.md	text
+*.md	text	eol=LF
