@@ -1,3 +1,3 @@
-![Rocket](https://github.githubassets.com/images/icons/emoji/unicode/1f680.png)
-От нечего делать создал Wiki. Размещаю проверенные методы решения мелких задач.  
-2019-09-17
+|![github-help](https://github.com/github/docs/raw/main/assets/images/site/logo.png?raw=true)|&nbsp;
+|:---:|:--- 
+|2022-05-25|От нечего делать создал Wiki. Размещаю проверенные методы решения мелких задач.  

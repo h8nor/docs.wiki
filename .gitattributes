@@ -1,8 +1,12 @@
-# Use the attribute in Git 2.18+ only if you cannot store a file in UTF-8 encoding
-#* text	working-tree-encoding=UTF-8
-
+# To view the line-endings in files you can use the command 'git ls-files --eol'
+# It can be specified: 'w/crlf', 'w/lf', 'w/mixed'
 # Auto detect text files and perform LF normalization
 * text=auto
 
 # Set default behavior to automatically normalize line endings
-*.md	text	eol=LF
+# NOTE: 'wte' attribute in Git 2.18+ allows to store a file in different from UTF-8 encoding
+*.log	working-tree-encoding=CP1251	eol=CRLF
+*.md	eol=CRLF
+
+*.png	binary
+*.svg	working-tree-encoding=CP1251	eol=CRLF

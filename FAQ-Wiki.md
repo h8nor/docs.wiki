@@ -1,22 +1,28 @@
 ### Q: Как запретить изменять Wiki всем пользователям?
 
-**A:** Установть галку в настройках, как показано [на картинке](https://help.github.com/en/articles/changing-access-permissions-for-wikis) в п.3.
+**A:** Установть галку в настройках, как показано [на картинке] в п.&nbsp;3.
+
+[на картинке]: //docs-github-com.translate.goog/en/communities/documenting-your-project-with-wikis/changing-access-permissions-for-wikis?_x_tr_sl=auto&_x_tr_tl=ru&_x_tr_hl=ru
 
 #
 ### Q: Как клонировать репозиторий Wiki на локальную машину?
 
-**A:** Первым делом на сайте github необходимо создать новую страницу (нажать на кнопку "Create the first page").
-  * Затем нужно создать директорию на локальной машине docs-wiki и инициировать работу с docs.wiki.git  
+**A:** Первым делом на сайте github необходимо создать новую страницу
+  Нажать на кнопку ![Create the first page](//github.com/bopoh13/docs/wiki/images/wiki_create.png).
+  * Затем командой из директории основного репозитория нужно создать директорию 
+  на локальной машине docs-wiki, и инициировать работу с docs.wiki.git  
+  Проблема https://stackoverflow.com/questions/1976007/31976060#31976060
   ``` nix
-  cd .. &&  git init docs-wiki && cd "$_" \
-   && git remote add origin https://github.com/bopoh13/"${_//-/.}".git
+  U=$(git config --get remote.origin.url) \
+    && cd .. && git init $(basename -s .git $U)-wiki \
+    && cd $_ && git remote add origin ${U//.git/.wiki.git}
   ```
   * После инициирования тянем (pull) единственную страницу  
   ``` nix
   git pull --rebase origin master
   ```
-  * [[Соедините последние изменения|FAQ-GitHub#user-content-q-Как-соединить-последние-изменения-в-одно-целое]], если требуется.  
-  Теперь можно толкать (push) изменения (commits) в удалённый (origin) репозиторий.
+  * Если требуется, то можно [[соединить последние изменения|FAQ-GitHub#user-content-q-Как-соединить-последние-изменения-в-одно-целое]].  
+  Теперь нужно отправить (push) изменения (commits) в удалённый (origin) репозиторий.
 
 #
 ### Q: Как добавлять относительные ссылки в Wiki?
