@@ -1,22 +1,24 @@
 ### Q: Как обойти ошибку авторизации SSH 
 
-> gpg: skipped SHA1: Unusable secret key
+> gpg: skipped SHA1: Unusable secret key  
 gpg: signing failed: Unusable secret key  
 error: gpg failed to sign the data  
 fatal: failed to write commit object
 
 **A:** Если авторизаци раньше работала, то нужно обновить ключи.
 
-  * Нужно проверить установленные ключи можно командой `for keyfile in ~/.ssh/id_*; do ssh-keygen -l -f "${keyfile}"; done | uniq`
-  * Проверяем вывод. Если ничего нет, то нужно создать новые ключи. ^^ Если в скобках указано *Ed25519* или *RSA 3072/4096*, то  
-    обновляем ключи. В противном случае ключи устарели, и лучше создать новые с указанными выше методами шифрования.
-  * Просмотреть секретные ключи
+  * Нужно проверить установленные ключи можно командой  
   ``` nix
-  gpg -K --keyid-format LONG | grep -C 1 "^sec"\
-  | GREP_COLOR="01;36" egrep -i --color "([0-9A-F]{8,}|-\W+)"
+  for keyfile in ~/.ssh/id_*; do ssh-keygen -l -f "${keyfile}"; done | uniq
   ```
-  * Продлеваем действие секретного ключf
-    ``` nix
+  * Проверяем вывод. Если ничего нет, то нужно создать новые ключи. ^^ Если в скобках указано *Ed25519* или *RSA 3072/4096*, то 
+    обновляем ключи. В противном случае ключи устарели, и лучше создать новые с указанными выше методами шифрования.
+  * Просмотреть и подсветить секретные ключи
+  ``` nix
+  gpg -K --keyid-format LONG | grep -C 1 "^sec" | GREP_COLOR="01;36" egrep -i --color "([0-9A-F]{8,}|-\W+)"
+  ```
+  * Продлеваем действие секретного ключи
+  ``` nix
   gpg --edit-key <SHA1>
   expire
   6m
