@@ -1,3 +1,15 @@
+<a name="recover-lost-commit"></a>
+### Q: Как вернуть потерянный коммит (и указатель HEAD) после `git rebase & git push -f` или `git chekout/branch`?
+
+**A:** Для восстановления воспользуйтесь последними записями локального журнала.
+ * Команда просмотра локального журнала изменений `git reflog`. В первой колонке будет указан SHA коммита.
+ * Использовать комманду `git reset --hard <SHA1>` с SHA коммита, который нужно восстановить в локальном репозитории. *Требуется выбрать коммит который является продолжением ветви.*
+ * На следующем этапе можно изменить комментарий коммита `git commit --amend`
+ * Отправить коммит в удаленный репозиторий командой `git push origin`
+
+
+#
+<a name="clear-bom"></a>
 ### Q: Как удалить BOM у проиндексированных файлов в Windows?
 
 > При сохранении файла из текстового редактора "*Блокнот*" в кодировке UTF&#8209;8 записываются служебные 
@@ -11,13 +23,15 @@
 
   * Для Windows необходимо задать настройку `git config --global core.autocrlf true`
 
-[клиентский хук]: //gist.github.com/c55f1538454755fdff71fba0d686e371
+[клиентский хук]: https://gist.github.com/c55f1538454755fdff71fba0d686e371
+
 
 #
+<a name="change-line-ending"></a>
 ### Q: Как изменить символ перевода строки у файлов в репозитории?
 
 **A:** Когда автор не задал свойства бывает невозможно проследить дальнейшие изменения.
-  * Первым делом нужно узнать символы перевода строки (line&#8209;ending) в репозитории 
+  * Сначала нужно узнать символы перевода строки (line&#8209;ending) в репозитории 
   по команде `git ls-files -mo --eol`. Атрибут `-mo` выберет только изменённые файлы.
   * Далее нужно открыть файл [.gitattributes] и прописать свойство `eol`  
   ``` gitattributes
@@ -35,5 +49,5 @@
   
   Репозиторий для практики: https://github.com/teamtam/git-line-endings
 
-[.gitattributes]: //docs-github-com.translate.goog/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings?_x_tr_sl=auto&_x_tr_tl=ru&_x_tr_hl=ru#per-repository-settings=
+[.gitattributes]: https://docs.github.com/ru/get-started/getting-started-with-git/configuring-git-to-handle-line-endings
 

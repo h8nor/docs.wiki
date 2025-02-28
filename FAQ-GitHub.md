@@ -1,3 +1,4 @@
+<a name="gpg-sign-failed"></a>
 ### Q: Как обойти ошибку авторизации SSH 
 
 > gpg: skipped SHA1: Unusable secret key  
@@ -26,8 +27,10 @@ fatal: failed to write commit object
   save # сохранить изменения
   ```
 
+
 #
-### Q: Как обновить основную ветвь *master* в локальном репозитории своего Fork?
+<a name="merge-branch"></a>
+### Q: Как обновить основную ветвь `<master>` в локальном репозитории своего Fork?
 
 **A:** Нужно чтобы в оригинальном репозитории появилось хотя бы 1 изменение (без новых изменений не обновятся соавторы, :star: и релизы). 
   Атрибут `--ff` не сохранит новую запись в истории.
@@ -41,25 +44,29 @@ fatal: failed to write commit object
   git remote -v
   ```
 
+
 #
+<a name="remove-indexed-file"></a>
 ### Q: Как удалить файл из последнего изменения (commit)?
 
 **A:** Последняя правка со всеми изменёнными файлами не будет отменена.
-  * * Команда перемещения курсора на предыдущее изменение (commit)*
+  * *Команда перемещения курсора на предыдущее изменение (commit)*
   ``` nix
   git reset --soft HEAD~1
   ```
-  * * Команда отмены индексации файла; возврат к предыдущему изменению (commit)*
+  * *Команда отмены индексации файла; возврат к предыдущему изменению (commit)*
   ``` nix
   git reset HEAD <PATH>/<FILE>
   ```
-  * * Команда сохранения изменения (commit) с правкой последнего названия*
+  * *Команда сохранения изменения (commit) с правкой последнего названия*
   Атрибут `-S` добавит подпись к изменению.
   ``` nix
   git commit -S -c ORIG_HEAD
   ```
 
+
 #
+<a name="add-file-on-branch"></a>
 ### Q: Как соединить последние изменения в одно целое?
 
 **A:** В активной ветви выбрать изменение (commit) и скопировать его [SHA1]. Последовательность действий:
@@ -81,5 +88,5 @@ fatal: failed to write commit object
   git push -f origin master
   ```
 
-[SHA1]: //docs-github-com.translate.goog/en/communities/documenting-your-project-with-wikis/viewing-a-wikis-history-of-changes?_x_tr_sl=auto&_x_tr_tl=ru&_x_tr_hl=ru#viewing-previous-content=
+[SHA1]: https://docs.github.com/ru/communities/documenting-your-project-with-wikis/viewing-a-wikis-history-of-changes
 
