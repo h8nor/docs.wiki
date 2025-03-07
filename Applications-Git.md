@@ -17,7 +17,7 @@
 4. [GitHub Desktop] 3.4.16 (Git 2.45.2)
 
 После установки необходимо проверить:  
-* [SSH-ключ]. Без файла `config` команда должна выполняться без ошибки:
+* [SSH-токен]. Без файла `config` команда должна выполняться без ошибки:
   ``` console
   ssh -T git@ssh.github.com -p 443
   ```  
@@ -39,7 +39,7 @@
     
   </details>
 
-* После клонирования репозитория в настройках локального репозитория [сменить] протокол в `[remote "origin"]` на SSH: 
+* После клонирования (*Fork*) репозитория в настройках локального репозитория [сменить] протокол в `[remote "origin"]` на SSH: 
   ``` diff
   +	url = git@github.com:<USER>/<REPO>.git
   -	url = https://github.com/<USER>/<REPO>.git
@@ -48,7 +48,7 @@
 
 [проблемы]: https://github.com/desktop/desktop/issues/8961#issuecomment-599360637/ "EN, 2020-03-16"
 [сменить]: https://docs.github.com/ru/desktop/contributing-and-collaborating-using-github-desktop/working-with-your-remote-repository-on-github-or-github-enterprise/changing-the-remote-url-for-a-repository-from-github-desktop/
-[SSH-ключ]: https://docs.github.com/ru/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection/
+[SSH-токен]: https://docs.github.com/ru/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection/
 
 [GitHub Desktop]: https://desktop.github.com/
 [Gpg4win]: https://www.gpg4win.org/get-gpg4win.html "PayPal, click on $0"
