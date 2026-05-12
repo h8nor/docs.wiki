@@ -1,4 +1,5 @@
-### App: GitHub Desktop 3.4.16 x64
+<a name="x64-app"></a>
+### <ins>App: GitHub Desktop 3.4.16 x64</ins>
 
 Официальное приложение GithHub для Windows 10 и новее (после покупки Microsoft).  
 *Минимально требует 16 Мб RAM.*
@@ -7,7 +8,7 @@
 и скрипты недоступны пользователю для запуска, из-за чего могут быть [проблемы] 
 с выполнением `git push origin`. Редко возникают проблемы при установке MSI-пакета.  
 По сравнению с другими редакторами легко отображает изменения в десятках тысяч файлов; 
-команда для подсчета количества измененных (и проиндексированных с атрибутом `-uno`) файлов `git status -s -uno | wc -l`.
+команда для подсчета количества измененных (и проиндексированных с ключом `-uno`) файлов `git status -s -uno | wc -l`.
 
 Рекомендуемая последовательность установки:
 
@@ -26,20 +27,22 @@
     
     ``` nginx
     Host *
-      ServerAliveInterval 60
+      ServerAliveInterval 120
       IdentitiesOnly yes
       ConnectTimeout 5
       AddKeysToAgent yes
-    Host github.com
+    Host cli.github.com
+      User cli
       Port 443
       HostName ssh.github.com
       HostkeyAlgorithms +ssh-ed25519
       IdentityFile ~/.ssh/id_github_ed25519
+      IdentitiesOnly yes
     ```
     
   </details>
 
-* После клонирования (*Fork*) репозитория в настройках локального репозитория [сменить] протокол в `[remote "origin"]` на SSH: 
+* После клонирования Вилки (*Fork*) репозитория в настройках локального репозитория [сменить] протокол в `[remote "origin"]` на SSH: 
   ``` diff
   +	url = git@github.com:<USER>/<REPO>.git
   -	url = https://github.com/<USER>/<REPO>.git
@@ -57,8 +60,8 @@
 [MSYS2]: https://repo.msys2.org/distrib/
 
 
-#
-### App: GitHub Desktop 3.3.6 x32
+# <a name="x32-app"></a>
+### <ins>App: GitHub Desktop 3.3.6 x32</ins>
 
 Официальное приложение GithHub для Windows 7 (имеет Git 2.14, MSYS 2.7.7, OpenSSH_7.5p1, GnuPG 1.4.21, Flow 1.11).  
 *Минимально требует 170 Мб RAM.*
@@ -66,8 +69,8 @@
 Не обновляется (проверяет вшитый CRC).
 
 
-#
-### Примечание
+# <a name="note-app"></a>
+### <ins>Примечание</ins>
 
 Используйте современный IDE, например [vscode], поскольку одного GitHub Desktop 
 с большой вероятностью для правки исходного кода будет недостаточно.  

@@ -10,16 +10,17 @@
 ### <ins>Q: Как клонировать Вилку (*Fork*) репозиторий Wiki на локальную машину?</ins>
 
 **A:** Первым делом на сайте github необходимо создать новую страницу.  
-  Нажать на кнопку ![Create the first page](https://github.com/h8nor/docs/wiki/images/wiki_create.png).
+  Нажать на кнопку ![Create the first page](https://github.com/h8nor/docs/wiki/images/wiki_create.png)
   * Затем командой из директории основного репозитория создать директорию 
-  на локальной машине docs-wiki, и инициировать работу с **docs.wiki.git**  
-  Проблема https://stackoverflow.com/questions/1976007/31976060#31976060
+  на локальной машине docs-wiki, и инициировать работу с **docs.wiki.git**
     ``` nix
     U=$(git config --get remote.origin.url) \
       && cd .. && git init $(basename -s .git $U)-wiki \
       && cd $_ && git remote add origin ${U//.git/.wiki.git}
     ```
-  * После инициирования тянем (pull) единственную страницу  
+  > [!CAUTION]
+  > Проблема https://stackoverflow.com/questions/1976007/31976060#31976060
+  * После инициирования извлечь (pull) единственную страницу
     ``` nix
     git pull --rebase origin master
     ```
